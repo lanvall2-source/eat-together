@@ -145,18 +145,27 @@ export const App: React.FC = () => {
           onOpenDoctorCard={() => setIsDoctorCardOpen(true)}
         />
 
-        {/* Legal Disclaimer Footer Box */}
-        <footer className="pt-2 pb-4 text-center space-y-1.5">
+        {/* Legal Disclaimer & Operator Footer Box */}
+        <footer className="pt-2 pb-6 text-center space-y-2 border-t border-slate-100 mt-4">
           <p className="text-[10px] text-slate-400 leading-normal px-2 break-keep">
             {MEDICAL_LEGAL_DISCLAIMER.shortNotice}
           </p>
           <button
             type="button"
             onClick={() => setIsDisclaimerOpen(true)}
-            className="text-[10px] font-semibold text-blue-600 hover:underline"
+            className="text-[10px] font-semibold text-blue-600 hover:underline cursor-pointer"
           >
             의료법 제27조 준수 및 상세 면책 조항 보기
           </button>
+          <div className="text-[10px] text-slate-400 space-y-0.5 pt-1">
+            <p>
+              <strong className="text-slate-600 font-semibold">서비스 운영사: 트리니티 (Trinity)</strong> | 대표자: 김성우 | 사업자등록번호: 412-11-52425
+            </p>
+            <p>
+              사업장: 서울특별시 광진구 용마산로32길 23, 301호 | 통신판매업 / 전자상거래 | 문의: lanvall2@gmail.com
+            </p>
+            <p>© {new Date().getFullYear()} 트리니티 (PillCheck). All rights reserved.</p>
+          </div>
         </footer>
       </main>
 
