@@ -150,13 +150,33 @@ export const App: React.FC = () => {
           <p className="text-[10px] text-slate-400 leading-normal px-2 break-keep">
             {MEDICAL_LEGAL_DISCLAIMER.shortNotice}
           </p>
-          <button
-            type="button"
-            onClick={() => setIsDisclaimerOpen(true)}
-            className="text-[10px] font-semibold text-blue-600 hover:underline cursor-pointer"
-          >
-            의료법 제27조 준수 및 상세 면책 조항 보기
-          </button>
+          <div className="flex items-center justify-center gap-2 text-[10px] text-slate-500 pt-1">
+            <button
+              type="button"
+              onClick={() => setIsDisclaimerOpen(true)}
+              className="text-[10px] font-semibold text-blue-600 hover:underline cursor-pointer"
+            >
+              면책 조항
+            </button>
+            <span>·</span>
+            <a
+              href="https://fix-note-alpha.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-blue-600 transition-colors"
+            >
+              고정비노트
+            </a>
+            <span>·</span>
+            <a
+              href="https://room-tetris.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-emerald-600 transition-colors"
+            >
+              룸테트리스
+            </a>
+          </div>
           <div className="text-[10px] text-slate-400 space-y-0.5 pt-1">
             <p>
               <strong className="text-slate-600 font-semibold">서비스 운영사: 트리니티 (Trinity)</strong> | 대표자: 김성우 | 사업자등록번호: 412-11-52425

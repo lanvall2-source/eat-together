@@ -4,6 +4,7 @@ import {
   ShieldCheck,
   FileText,
   ChevronRight,
+  ExternalLink,
 } from 'lucide-react';
 import {
   AnalysisResult,
@@ -11,6 +12,7 @@ import {
   MedicineItem,
   SupplementItem,
 } from '../lib/durEngine';
+import { getCoupangSupplementSearchUrl, AFFILIATE_CONFIG } from '../lib/affiliate';
 
 interface InteractionReportProps {
   medicines: MedicineItem[];
@@ -217,6 +219,53 @@ export const InteractionReport: React.FC<InteractionReportProps> = ({
           </div>
         );
       })}
+
+      {/* 5. 식약처 GMP 인증 영양제 최저가 비교 추천 (쿠팡 파트너스) */}
+      {supplements.length > 0 && (
+        <div className="p-4 bg-white border border-slate-200 rounded-3xl shadow-xs space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs shrink-0">
+                ✓
+              </span>
+              <div>
+                <h4 className="text-xs font-bold text-slate-900">
+                  선택한 영양제 식약처 GMP 인증 최저가 비교
+                </h4>
+                <p className="text-[10px] text-slate-400">
+                  안전한 국내 식약처 기능성 인정 정품 로켓배송
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            {supplements.map((sup) => (
+              <a
+                key={sup.id}
+                href={getCoupangSupplementSearchUrl(sup.name)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2.5 bg-slate-50 hover:bg-emerald-50/60 border border-slate-200 hover:border-emerald-300 rounded-2xl flex items-center justify-between text-xs transition-all group"
+              >
+                <div className="min-w-0 pr-1">
+                  <div className="font-bold text-slate-800 truncate group-hover:text-emerald-800">
+                    {sup.name}
+                  </div>
+                  <div className="text-[9.5px] text-slate-400">
+                    로켓배송 최저가 →
+                  </div>
+                </div>
+                <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600 shrink-0" />
+              </a>
+            ))}
+          </div>
+
+          <p className="text-[9px] text-slate-400 text-center leading-tight">
+            {AFFILIATE_CONFIG.disclaimerText}
+          </p>
+        </div>
+      )}
     </section>
   );
 };
