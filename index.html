@@ -28,26 +28,56 @@
     <meta property="og:title" content="잇투게더 | 영양제 & 비타민 섭취 조합 체크" />
     <meta property="og:description" content="내가 먹는 영양제와 비타민, 함께 먹어도 괜찮을까? 로그인 없이 5초 만에 섭취 조합을 확인하세요." />
     <meta property="og:url" content="https://eat-together-tau.vercel.app/" />
-    <meta property="og:image" content="https://eat-together-tau.vercel.app/icon.svg" />
+    <meta property="og:image" content="https://eat-together-tau.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="잇투게더 - 영양제·비타민 섭취 조합 체크" />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="잇투게더 | 영양제 & 비타민 섭취 조합 체크" />
     <meta name="twitter:description" content="로그인 없이 바로 확인하는 영양제·비타민 섭취 조합 가이드" />
+    <meta name="twitter:image" content="https://eat-together-tau.vercel.app/og-image.png" />
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "잇투게더",
-      "url": "https://eat-together-tau.vercel.app/",
-      "applicationCategory": "HealthApplication",
-      "operatingSystem": "All",
-      "description": "비가입 기반 영양제 및 비타민 섭취 조합 참고 가이드 웹앱",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "잇투게더",
+          "url": "https://eat-together-tau.vercel.app/",
+          "image": "https://eat-together-tau.vercel.app/og-image.png",
+          "applicationCategory": "HealthApplication",
+          "operatingSystem": "All",
+          "description": "비가입 기반 영양제 및 비타민 섭취 조합 참고 가이드 웹앱",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "KRW"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "마그네슘과 칼슘, 철분 영양제는 같이 먹어도 되나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "흡수 경로가 겹쳐 흡수율이 떨어질 수 있는 조합은 시간대를 나누어 섭취하는 것이 권장됩니다. 잇투게더에서 성분별 함께 먹으면 좋은 조합과 분리 섭취 가이드를 바로 확인하실 수 있습니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "로그인이나 회원가입 없이 바로 조회할 수 있나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "네, 회원가입 없이 복용 중인 영양제와 비타민을 선택하면 5초 만에 조합 참고 가이드를 무료로 확인하실 수 있습니다."
+              }
+            }
+          ]
+        }
+      ]
     }
     </script>
 
@@ -55,7 +85,22 @@
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   </head>
   <body class="bg-[#F1F5F9]">
-    <div id="root"></div>
+    <div id="root">
+      <header style="max-width:720px;margin:32px auto 16px;padding:0 20px;font-family:sans-serif;color:#0f172a;">
+        <h1 style="font-size:26px;font-weight:800;margin:0 0 8px;">잇투게더 (EatTogether) | 영양제·비타민 섭취 조합 &amp; 복용 체크</h1>
+        <p style="font-size:15px;color:#475569;line-height:1.6;">회원가입 없이 바로 확인하는 영양제·비타민 궁합 및 시간대별 분리 섭취 가이드. 본 서비스는 일반 정보 참고용이며 의학적 진단·처방을 대신하지 않습니다.</p>
+      </header>
+      <main style="max-width:720px;margin:0 auto 32px;padding:0 20px;font-family:sans-serif;color:#334155;line-height:1.7;">
+        <section>
+          <h2 style="font-size:18px;font-weight:700;margin-bottom:8px;">주요 영양제 조합 점검 기능</h2>
+          <ul>
+            <li>함께 섭취 시 시너지가 나는 영양제·비타민 조합 확인 (비타민D + 칼슘·마그네슘 등)</li>
+            <li>흡수 간섭으로 시간대 분리가 권장되는 조합 안내 (철분·아연·칼슘 분리 복용)</li>
+            <li>아침·점심·저녁·취침 전 식전/식후 복용 타임라인 가이드</li>
+          </ul>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
